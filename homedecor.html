@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon.com</title>
+    <link rel="icon" type="image/png" href="media/amazon.png" />
+    <link rel="stylesheet" href="products.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+    
+<div class="layout" role="region">
+        <section>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <h2 style="margin: 0 0 12px 0">Today's Deals</h2>
+          </div>
+
+          <div class="grid" id="productGrid" aria-live="polite">
+            <!-- cards are injected by JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const productGrid = document.getElementById("productGrid");
+
+        const products = [
+          {
+            id: "p1",
+            title: "Labradorite Crystal Bowl",
+            price: 49.99,
+            img: "media/Hdecor1.jpg",
+          },
+          {
+            id: "p2",
+            title: "Cactus Canyon Ceramics Salsa Bowls",
+            price: 35.99,
+            img: "media/Hdecor2.jpg",
+          },
+          {
+            id: "p3",
+            title: "Mini Ceramic Vase Magnets  ",
+            price: 15.99,
+            img: "media/Hdecor3.jpg",
+          },
+          {
+            id: "p4",
+            title: "GEEZO Fragrance Candle Warmer Lamp",
+            price: 26.38,
+            img: "media/Hdecor4.jpg",
+          },
+          {
+            id: "p5",
+            title: "Cuckoo Clock for Wall",
+            price: 45,
+            img: "media/Hdecor5.jpg",
+          },
+          {
+            id: "p6",
+            title: "Personalized Wood Cutting Boards",
+            price: 24,
+            img: "media/Hdecor6.jpg",
+          },
+          {
+            id: "p7",
+            title: "Wooden Recipe Box",
+            price: 30,
+            img: "media/Hdecor7.jpg",
+          },
+          {
+            id: "p8",
+            title: "Feekoon 8 Pcs Locker Decoration",
+            price: 12.99,
+            img: "media/Hdecor8.jpg",
+          },
+          {
+            id: "p9",
+            title: "Wooden Book Coasters",
+            price: 21,
+            img: "media/Hdecor9.webp",
+          },
+          {
+            id: "p10",
+            title: "Handmade Florentine Wood Decorative Tray",
+            price: 102,
+            img: "media/Hdecor10.jpg",
+          },
+          {
+            id: "p11",
+            title: "Handmade Crochet Lace",
+            price: 10.79,
+            img: "media/Hdecor11.webp",
+          },
+          {
+            id: "p12",
+            title: "Bottle Opener with Dropbox Cap Catcher",
+            price: 59,
+            img: "media/Hdecor12.jpg",
+          },
+        ];
+
+        productGrid.innerHTML = products
+          .map(
+            (p) => `
+      <div class="card">
+        <img src="${p.img}" alt="${p.title}" class="product-img" />
+        <h4>${p.title}</h4>
+        <p>$${p.price}</p>
+
+        <button 
+          class="add-btn"
+          data-id="${p.id}"
+          data-title="${p.title}"
+          data-price="${p.price}"
+          data-img="${p.img}"
+        >
+          Add to Cart
+        </button>
+      </div>
+    `
+          )
+          .join("");
+      });
+    </script>
+  </body>
+</html>

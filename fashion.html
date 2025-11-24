@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon.com</title>
+    <link rel="icon" type="image/png" href="media/amazon.png" />
+    <link rel="stylesheet" href="products.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+
+      <div class="layout" role="region">
+        <section>
+
+          <div class="grid" id="productGrid" aria-live="polite">
+            <!-- cards by JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const productGrid = document.getElementById("productGrid");
+
+        const products = [
+          {
+            id: "p1",
+            title: "Nike Men's Air Force Sneaker",
+            price: 110,
+            img: "media/F1.jpg",
+          },
+          {
+            id: "p2",
+            title: "Reebok Womens Energen Lux",
+            price: 29,
+            img: "media/F2.jpg",
+          },
+          {
+            id: "p3",
+            title: "Blackview 2025 Smart Watch",
+            price: 19.99,
+            img: "media/F3.jpg",
+          },
+          {
+            id: "p4",
+            title: "Shoulder Bags for Women ",
+            price: 22,
+            img: "media/F6.jpg",
+          },
+          {
+            id: "p5",
+            title: "EYLRIM Square Frame Sunglasses",
+            price: 20.69,
+            img: "media/F7.jpg",
+          },
+          {
+            id: "p6",
+            title: "Personalized Heart Shaped Necklace ",
+            price: 325,
+            img: "media/F8.jpg",
+          },
+          {
+            id: "p7",
+            title: "RIOSO 12Pcs Vintage Rings",
+            price: 369,
+            img: "media/F9.jpg",
+          },
+          {
+            id: "p8",
+            title: "BULLIANT Men Belts",
+            price: 25.99,
+            img: "media/F10.jpg",
+          },
+          {
+            id: "p9",
+            title: "Sunglasses Round Metal Frame",
+            price: 15.99,
+            img: "media/F11.jpg",
+          },
+          {
+            id: "p10",
+            title: "PYooblue Cross Necklace",
+            price: 15.99,
+            img: "media/F12.jpg",
+          },
+        ];
+
+        productGrid.innerHTML = products
+          .map(
+            (p) => `
+      <div class="card">
+        <img src="${p.img}" alt="${p.title}" class="product-img" />
+        <h4>${p.title}</h4>
+        <p>$${p.price}</p>
+    
+        <button 
+          class="add-btn"
+          data-id="${p.id}"
+          data-title="${p.title}"
+          data-price="${p.price}"
+          data-img="${p.img}"
+        >
+          Add to Cart
+        </button>
+      </div>
+    `
+          )
+          .join("");
+      });
+    </script>
+  </body>
+</html>
